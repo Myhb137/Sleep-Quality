@@ -1,0 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Momo+Trust+Display&display=swap');
+@import "tailwindcss";
+
+/* Apply the Momo Trust Display font site-wide with sensible fallbacks */
+html, body {
+	font-family: 'Momo Trust Display', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
