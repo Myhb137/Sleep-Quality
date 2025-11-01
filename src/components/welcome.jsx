@@ -11,7 +11,7 @@ function Welcome() {
     <QuestionCard>
       <div className="flex flex-col items-center justify-center text-center px-4 sm:px-6 md:px-10 lg:px-16 w-full max-w-2xl mx-auto">
         <img
-          src="/public/logo1.png"
+          src="/logo1.png"
           alt="logo"
           className="h-28 sm:h-36 md:h-40 w-auto mb-4 sm:mb-6"
         />

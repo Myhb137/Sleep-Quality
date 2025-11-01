@@ -40,7 +40,7 @@ const FourthQuestion = () => {
   return (
     <QuestionCard>
       <img
-        src="/public/ex.png"
+        src="/ex.png"
         alt="exercise"
         className="h-24 sm:h-32 w-auto mb-4 mx-auto"
       />

@@ -26,15 +26,20 @@ const FirstQuestion = () => {
   }
 
   const nextStep = () => {
-    updateFormData({ Coffee_Intake: Number(cups) })
+    // ✅ Correctly update context
+    updateFormData('Coffee_Intake', cups === '' ? 0 : Number(cups))
     navigate('/second')
   }
 
   return (
     <QuestionCard>
-      <img src="/coffee.png" alt="coffee" className="h-32 w-auto max-w-[70%] md:max-w-[30%]" />
+      <img
+        src="/coffee.png"
+        alt="coffee"
+        className="h-32 w-auto max-w-[70%] md:max-w-[30%]"
+      />
 
-      <h1 className='text-2xl md:text-3xl mt-5 text-center'>
+      <h1 className="text-2xl md:text-3xl mt-5 text-center">
         How much coffee do you drink per day?
       </h1>
 
@@ -44,14 +49,14 @@ const FirstQuestion = () => {
         value={cups}
         onChange={handleChange}
         onKeyDown={handleKeyDown}
-        className='border rounded-3xl p-3 text-center w-48 mt-6 text-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition'
-        placeholder='Number of cups'
+        className="border rounded-3xl p-3 text-center w-48 mt-6 text-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+        placeholder="Number of cups"
       />
 
       <div className="mt-6">
-        <PrimaryButton onClick={nextStep} className='m-auto w-fit'>
+        <PrimaryButton onClick={nextStep} className="m-auto w-fit">
           <span>Next</span>
-          <ArrowForwardIcon className='ml-2' fontSize='small' />
+          <ArrowForwardIcon className="ml-2" fontSize="small" />
         </PrimaryButton>
       </div>
     </QuestionCard>

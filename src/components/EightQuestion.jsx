@@ -1,30 +1,30 @@
-import React, { useState, useEffect, useContext } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import QuestionCard from "./QuestionCard";
 import PrimaryButton from "./PrimaryButton";
-import { FormContext } from "../context/FormContext"; // ✅ context import
 
 const GenderQuestion = () => {
+  const [gender, setGender] = useState(localStorage.getItem("gender") || "");
   const navigate = useNavigate();
-  const { formData, updateFormData } = useContext(FormContext); // ✅ use context
-  const [gender, setGender] = useState(formData.Gender || "");
 
-  // Sync local state with context
+  // Navigation handlers
+  const nextStep = () => navigate("/result");
+  const backStep = () => navigate("/seven");
+
+  // Save gender when changed
   useEffect(() => {
-    if (formData.Gender) setGender(formData.Gender);
-  }, [formData]);
+    if (gender) localStorage.setItem("gender", gender);
+  }, [gender]);
 
+  // Handle next click
   const handleNext = () => {
     if (!gender) {
       alert("Please select your gender");
       return;
     }
-    updateFormData("Gender", gender); // ✅ update context
-    navigate("/result"); // move to results page
+    nextStep();
   };
-
-  const handleBack = () => navigate("/seven"); // back to previous question
 
   return (
     <QuestionCard>
@@ -66,7 +66,7 @@ const GenderQuestion = () => {
 
       <div className="mt-8 flex justify-center gap-10 max-sm:flex-col max-sm:items-center max-sm:gap-4">
         <PrimaryButton
-          onClick={handleBack}
+          onClick={backStep}
           variant="secondary"
           className="w-32 max-sm:w-40"
         >

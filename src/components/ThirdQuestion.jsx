@@ -11,7 +11,8 @@ const ThirdQuestion = () => {
   const { updateFormData } = useContext(FormContext)
 
   const handleNext = () => {
-    updateFormData({ Stress_Level: Number(stress) })
+    // ✅ Use key-value format to update context
+    updateFormData('Stress_Level', Number(stress))
     navigate('/fourth')
   }
 
@@ -34,7 +35,7 @@ const ThirdQuestion = () => {
         min="1"
         max="10"
         value={stress}
-        onChange={(e) => setStress(e.target.value)}
+        onChange={(e) => setStress(Number(e.target.value))} // ✅ ensure number
         className="w-full max-w-xs mt-6 accent-indigo-600 cursor-pointer"
       />
       <p className="text-center text-lg font-semibold mt-2">{stress}</p>

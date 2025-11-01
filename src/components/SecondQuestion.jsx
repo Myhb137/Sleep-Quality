@@ -26,7 +26,8 @@ const SecondQuestion = () => {
   }
 
   const nextStep = () => {
-    updateFormData({ Sleep_Hours: Number(hours) })
+    // ✅ Pass key and value separately
+    updateFormData('Sleep_Hours', hours === '' ? 0 : Number(hours))
     navigate('/third')
   }
 
@@ -34,7 +35,11 @@ const SecondQuestion = () => {
 
   return (
     <QuestionCard>
-      <img src="/sleep.png" alt="sleep" className="h-32 w-auto max-w-[70%] md:max-w-[30%]" />
+      <img
+        src="/sleep.png"
+        alt="sleep"
+        className="h-32 w-auto max-w-[70%] md:max-w-[30%]"
+      />
 
       <h1 className="text-2xl md:text-3xl mt-5 text-center">
         How many hours do you sleep per day?

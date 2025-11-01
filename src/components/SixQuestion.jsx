@@ -87,7 +87,7 @@ const FifthQuestion = () => {
         href="https://www.calculator.net/bmi-calculator.html"
         target="_blank"
         rel="noopener noreferrer"
-        className="underline text-blue-700 hover:text-blue-900 text-center block mt-8 text-sm sm:text-base"
+        className="underline text-blue-700 hover:text-blue-900 text-center block mt-[-30%] text-sm sm:text-base"
       >
         Calculate your BMI here
       </a>
