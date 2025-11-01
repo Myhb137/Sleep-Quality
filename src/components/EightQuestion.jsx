@@ -75,7 +75,7 @@ const GenderQuestion = () => {
 
         <PrimaryButton
           onClick={handleNext}
-          className="w-32 max-sm:w-40 flex items-center justify-center"
+          className="w-fit max-sm:w-40 flex items-center justify-center"
         >
           See results
           <ArrowForwardIcon className="ml-2" fontSize="small" />
