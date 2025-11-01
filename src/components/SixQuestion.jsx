@@ -24,7 +24,7 @@ const FifthQuestion = () => {
       return
     }
     const num = Number(v)
-    if (!Number.isNaN(num)) setBmi(num < 10 ? 10 : num) // minimal realistic BMI
+    if (!Number.isNaN(num)) setBmi(num < 0 ? 0 : num) // minimal realistic BMI
   }
 
   const handleKeyDown = (e) => {
