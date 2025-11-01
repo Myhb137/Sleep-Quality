@@ -29,7 +29,7 @@ const GenderQuestion = () => {
   return (
     <QuestionCard>
       <img
-        src="/public/gender.png"
+        src="/gender.png"
         alt="gender"
         className="h-32 w-auto max-sm:h-24"
       />
